@@ -1,0 +1,50 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: wisecow
+  labels:
+    app: wisecow
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: wisecow
+
+  template:
+    metadata:
+      labels:
+        app: wisecow
+
+    spec:
+      containers:
+        - name: wisecow
+          image: wisecow:v7
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 4499
+              name: http
+
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+
+          readinessProbe:
+            tcpSocket:
+              port: 4499
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            tcpSocket:
+              port: 4499
+            initialDelaySeconds: 15
+            periodSeconds: 20
