@@ -1,28 +1,46 @@
-# Cow wisdom web server
+# WiseCow – Docker & Kubernetes Deployment
 
-## Prerequisites
+## Project Overview
+WiseCow is a simple web application that displays random fortunes with ASCII cow art. This project demonstrates containerization, Kubernetes deployment, CI/CD automation, and secure HTTPS communication.
 
-```
-sudo apt install fortune-mod cowsay -y
-```
+## Technology Stack
+- **Application:** Bash, Fortune, Cowsay
+- **Containerization:** Docker
+- **Orchestration:** Kubernetes (Minikube)
+- **Service Exposure:** Kubernetes NodePort
+- **Ingress & TLS:** NGINX Ingress Controller, OpenSSL
+- **CI/CD:** GitHub Actions
+- **Image Registry:** Docker Hub
 
-## How to use?
+## Implementation
+1. **Docker:** Created a Dockerfile to install dependencies and containerize the WiseCow application.
+2. **Docker Hub:** Built and published the image as `enmaa/wisecow:latest`.
+3. **Kubernetes:** Deployed the application with two replicas, resource limits, and health probes.
+4. **Service:** Exposed the application using a NodePort service.
+5. **TLS:** Configured NGINX Ingress with a TLS certificate to enable HTTPS access.
+6. **CI/CD:** Configured GitHub Actions to automatically build and push Docker images whenever changes are pushed to the `main` branch.
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+## Verification
+The deployment was tested successfully. Both Kubernetes pods are running, the service is accessible, and HTTPS requests return `HTTP 200 OK`.
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+**Note:** The project uses a self-signed TLS certificate for local testing.
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+## Screenshots
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+### 1. Docker Image and Running Container
+![Docker Container](screenshots/01-docker-container.png)
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+### 2. Docker Hub Image
+![Docker Hub](screenshots/02-dockerhub-image.png)
+
+### 3. GitHub Actions CI/CD
+![GitHub Actions](screenshots/03-github-actions-success.png)
+
+### 4. Kubernetes Deployment, Service and TLS
+![Kubernetes](screenshots/04-kubernetes-deployment-service-tls.png)
+
+### 5. HTTPS Verification
+![HTTPS](screenshots/05-https-verification.png)
+
+### 6. WiseCow Application
+![WiseCow Browser](screenshots/06-wisecow-browser.png)

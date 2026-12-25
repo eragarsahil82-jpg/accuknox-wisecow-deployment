@@ -1,7 +1,6 @@
 
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: wisecow
   labels:
@@ -22,8 +21,8 @@ spec:
     spec:
       containers:
         - name: wisecow
-          image: wisecow:v7
-          imagePullPolicy: Never
+          image: enmaa/wisecow:latest
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 4499
